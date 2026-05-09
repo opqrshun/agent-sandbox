@@ -104,6 +104,17 @@ EOF
   chown agentbot:agentbot /srv/agent-jobs/run-agent-job.sh
 fi
 
+# Log rotation for agent job logs
+cat > /etc/logrotate.d/agent-jobs <<'EOF'
+/srv/agent-jobs/logs/*.log {
+  weekly
+  rotate 8
+  compress
+  missingok
+  notifempty
+}
+EOF
+
 cat > /root/agent-lab-bootstrap.done <<EOF
 Bootstrapped at $(date -Is)
 node: $(node -v)

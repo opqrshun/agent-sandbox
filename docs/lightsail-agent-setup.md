@@ -124,13 +124,6 @@ remote project folder の例:
 ## 7. サンプルジョブを追加
 
 ```bash
-ssh lightsail-admin
-sudo /path/to/install-agent-job.sh vulnerability-watch /path/to/vulnerability-watch.md codex
-```
-
-このリポジトリを Lightsail に置いている場合の例:
-
-```bash
 cd /srv/agent-jobs/repos/agent-sandbox
 sudo ./scripts/install-agent-job.sh vulnerability-watch examples/agent-jobs/vulnerability-watch.md codex
 ```

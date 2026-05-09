@@ -23,6 +23,11 @@ if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
   exit 0
 fi
 
+if [[ $EUID -ne 0 ]]; then
+  echo "このスクリプトは root で実行してください (sudo)" >&2
+  exit 1
+fi
+
 JOB_NAME="${1:?$(usage)}"
 PROMPT_SOURCE="${2:?$(usage)}"
 AGENT="${3:-codex}"
@@ -105,5 +110,5 @@ systemctl enable "agent-$JOB_NAME.timer"
 
 echo "Installed service: $SERVICE_FILE"
 echo "Installed timer: $TIMER_FILE"
-echo "Enable and start when ready:"
-echo "  sudo systemctl enable --now agent-$JOB_NAME.timer"
+echo "タイマーを開始するには:"
+echo "  sudo systemctl start agent-$JOB_NAME.timer"

@@ -1,0 +1,14 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Runner state (runtime generated)
+tasks/.runner_state.json
+
+# Logs
+*.log
+
+# OS
+.DS_Store

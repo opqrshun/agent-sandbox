@@ -33,7 +33,9 @@ def cmd_run(paths):
 
         try:
             result = run_agent(task, repo)
-            print(f"[完了] Step {task_id}\n{result[:200]}...")
+            preview = result[:200]
+            suffix = "..." if len(result) > 200 else ""
+            print(f"[完了] Step {task_id}\n{preview}{suffix}")
         except Exception as e:
             print(f"[エラー] Step {task_id}: {e}")
             break

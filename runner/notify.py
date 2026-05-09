@@ -24,7 +24,7 @@ def send_email(to_email, subject, body):
             "text": body,
         },
     )
-    if res.status_code == 200:
+    if res.status_code in (200, 201):
         print(f"[通知] メール送信成功 → {to_email}")
     else:
         print(f"[通知] メール送信失敗: {res.text}")
