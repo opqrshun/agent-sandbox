@@ -1,0 +1,30 @@
+tasks:
+  - id: "1"
+    name: "spec作成"
+    agent: claude_code
+    prompt: "tasks/requirements.md を読んで spec/ 配下に仕様を作成して"
+    approval_required: true
+    notify_email: "opqrshun.tech@gmail.com"
+
+  - id: "2"
+    name: "tasks生成"
+    agent: claude_code
+    prompt: "spec を読んでタスクリストを tasks.md に生成して"
+    depends_on: "1"
+    approval_required: true
+    notify_email: "opqrshun.tech@gmail.com"
+
+  - id: "3"
+    name: "実装"
+    agent: codex
+    prompt: "tasks.md を読んで順番に実装して"
+    depends_on: "2"
+    approval_required: false
+
+  - id: "4"
+    name: "レビュー"
+    agent: claude_code
+    prompt: "実装内容を spec と照合してレビュー結果を report.md に出力して"
+    depends_on: "3"
+    approval_required: true
+    notify_email: "opqrshun.tech@gmail.com"
