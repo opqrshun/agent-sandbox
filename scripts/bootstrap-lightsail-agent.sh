@@ -1,5 +1,5 @@
-#!/usr/bin/env bash
-set -euo pipefail
+#!/bin/sh
+set -eu
 
 export DEBIAN_FRONTEND=noninteractive
 
@@ -32,7 +32,7 @@ if ! id agentbot >/dev/null 2>&1; then
 fi
 
 # Let the same Lightsail SSH key log in as agentbot for Codex Remote Connections.
-if [[ -f /home/ubuntu/.ssh/authorized_keys ]]; then
+if [ -f /home/ubuntu/.ssh/authorized_keys ]; then
   install -d -m 0700 -o agentbot -g agentbot /home/agentbot/.ssh
   cp /home/ubuntu/.ssh/authorized_keys /home/agentbot/.ssh/authorized_keys
   chown agentbot:agentbot /home/agentbot/.ssh/authorized_keys
@@ -54,7 +54,7 @@ install -d -m 0755 -o agentbot -g agentbot /srv/agent-jobs/logs
 install -d -m 0755 -o agentbot -g agentbot /srv/agent-jobs/repos
 
 # Generic agent job runner
-if [[ ! -f /srv/agent-jobs/run-agent-job.sh ]]; then
+if [ ! -f /srv/agent-jobs/run-agent-job.sh ]; then
   cat > /srv/agent-jobs/run-agent-job.sh <<'EOF'
 #!/usr/bin/env bash
 set -euo pipefail

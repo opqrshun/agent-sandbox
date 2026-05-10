@@ -113,7 +113,8 @@ Lightsail 上で `run-agent-job.sh <agent> <job-name>` を実行するモード�
 
 Codex:
 
-- 対話ログイン: `codex login`
+- リモート/headlessログイン: `codex login --device-auth`
+- GUI環境での対話ログイン: `codex login`
 - API key 利用: `printenv OPENAI_API_KEY | codex login --with-api-key`
 - 状態確認: `codex login status`
 
